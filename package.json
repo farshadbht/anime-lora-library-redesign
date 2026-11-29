@@ -7,7 +7,9 @@
     "dev": "tsx server.ts",
     "start": "tsx server.ts",
     "build": "tsc --noEmit",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "desktop": "electron .",
+    "dist:win": "electron-builder --win nsis"
   },
   "dependencies": {
     "@types/express": "^5.0.6",
@@ -16,5 +18,10 @@
     "express": "^5.3.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "main": "electron/main.mjs",
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
   }
 }
