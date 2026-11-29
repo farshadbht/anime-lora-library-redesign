@@ -23,5 +23,38 @@
   "devDependencies": {
     "electron": "^39.2.7",
     "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.farshad.anime-lora-library-redesign",
+    "productName": "Anime LoRA Library Redesign",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/main.mjs",
+      "server.ts",
+      "src/**/*",
+      "data/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Anime LoRA Library Redesign"
+    }
   }
 }
