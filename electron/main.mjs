@@ -1,6 +1,6 @@
 import { app, BrowserWindow, shell } from "electron";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { tsImport } from "tsx/esm/api";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -13,7 +13,7 @@ process.env.ANIME_LORA_HOME = app.getPath("userData");
 process.env.PORT = String(PORT);
 
 // Run the Express application inside Electron's main process.
-await tsImport(path.resolve(here, "../server.ts"), import.meta.url);
+await tsImport(pathToFileURL(path.resolve(here, "../server.ts")).href, import.meta.url);
 
 async function waitForServer() {
   const deadline = Date.now() + 30000;
