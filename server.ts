@@ -19,8 +19,8 @@ initializeData();
 generateLibrary();
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
-const HOST = "0.0.0.0";
+const PORT = Number(process.env.PORT) || 3210;
+const HOST = "127.0.0.1";
 const DOWNLOADS_DIR = path.join(getProjectRoot(), "downloads");
 
 app.use(express.json({ limit: "100kb" }));
