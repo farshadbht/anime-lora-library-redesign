@@ -1,7 +1,7 @@
 import { app, BrowserWindow, shell } from "electron";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { tsImport } from "tsx/esm/api";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = 3210;
@@ -11,6 +11,28 @@ app.setName("Anime LoRA Library Redesign");
 app.setPath("userData", path.join(app.getPath("appData"), "AnimeLoRALibraryRedesign"));
 process.env.ANIME_LORA_HOME = app.getPath("userData");
 process.env.PORT = String(PORT);
+
+// electron-builder unpacks esbuild outside app.asar. Set its explicit path
+// before loading tsx, because tsx initializes esbuild during module loading.
+if (app.isPackaged && process.platform === "win32") {
+  const esbuildBinary = path.join(
+    process.resourcesPath,
+    "app.asar.unpacked",
+    "node_modules",
+    "@esbuild",
+    "win32-x64",
+    "esbuild.exe"
+  );
+
+  if (!fs.existsSync(esbuildBinary)) {
+    throw new Error(`Packaged esbuild executable not found: ${esbuildBinary}`);
+  }
+
+  process.env.ESBUILD_BINARY_PATH = esbuildBinary;
+}
+
+// Load tsx only after ESBUILD_BINARY_PATH has been configured.
+const { tsImport } = await import("tsx/esm/api");
 
 // Run the Express application inside Electron's main process.
 await tsImport(pathToFileURL(path.resolve(here, "../server.ts")).href, import.meta.url);
